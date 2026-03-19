@@ -1,0 +1,231 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body styling - Developer Theme */
+body {
+  font-family: "JetBrains Mono", "Monaco", "SF Mono", "Courier New", monospace;
+  background: #0f0f0f;
+  text-align: center;
+  padding: 50px 20px;
+  min-height: 100vh;
+  color: #e8e8e8;
+  transition: background 0.3s ease;
+}
+
+/* Heading - Typing Effect */
+h1 {
+  margin-bottom: 40px;
+  color: #f5f5f5;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Typing cursor effect */
+h1.typing::after {
+  content: "|";
+  animation: blink 0.7s infinite;
+  color: #4ecdc4;
+  margin-left: 4px;
+  font-weight: normal;
+}
+
+/* Blink animation for cursor */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Image name display */
+.image-name {
+  font-size: 1.3rem;
+  color: #4ecdc4;
+  margin-bottom: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  min-height: 35px;
+  animation: fadeInName 0.5s ease-out;
+}
+
+@keyframes fadeInName {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glow effect on name change */
+.image-name.glow {
+  animation: nameGlow 0.6s ease-out;
+}
+
+@keyframes nameGlow {
+  0% {
+    color: #4ecdc4;
+    text-shadow: 0 0 0 rgba(78, 205, 196, 0);
+  }
+  50% {
+    color: #fff;
+    text-shadow: 0 0 15px rgba(78, 205, 196, 0.8);
+  }
+  100% {
+    color: #4ecdc4;
+    text-shadow: none;
+  }
+}
+
+/* Gallery container */
+.gallery {
+  max-width: 620px;
+  margin: auto;
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Main image */
+#main-img {
+  width: 100%;
+  max-height: 420px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 6px;
+  margin-bottom: 30px;
+  transition:
+    opacity 0.5s ease,
+    border-color 0.5s ease;
+  border: 2px solid #4ecdc4;
+  background-color: #0a0a0a;
+  padding: 10px;
+  animation: imageSlideIn 0.6s ease-out;
+}
+
+/* Image slide in animation */
+@keyframes imageSlideIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Image fade effect on change */
+#main-img.fade-out {
+  opacity: 0;
+}
+
+/* Thumbnails container */
+.thumb {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Thumbnail images */
+.thumb img {
+  width: 85px;
+  height: 68px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: all 0.3s ease;
+  border: 2px solid #333;
+  background-color: #0a0a0a;
+  padding: 5px;
+}
+
+/* Hover effect */
+.thumb img:hover {
+  opacity: 0.7;
+  border-color: #555;
+  transform: scale(1.05);
+}
+
+/* Active thumbnail - Selected state */
+.thumb img.active {
+  opacity: 1;
+  border: 2px solid #4ecdc4;
+  background-color: rgba(78, 205, 196, 0.1);
+  transform: scale(1.08);
+  box-shadow:
+    0 0 12px rgba(78, 205, 196, 0.4),
+    inset 0 0 8px rgba(78, 205, 196, 0.1);
+  animation: pulse 0.5s ease-out;
+}
+
+/* Pulse animation for selected thumbnail */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(78, 205, 196, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 0 12px rgba(78, 205, 196, 0.4),
+      inset 0 0 8px rgba(78, 205, 196, 0.1),
+      0 0 0 12px rgba(78, 205, 196, 0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  body {
+    padding: 30px 15px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+
+  .gallery {
+    padding: 20px;
+    max-width: 100%;
+  }
+
+  #main-img {
+    max-height: 320px;
+    margin-bottom: 20px;
+  }
+
+  .thumb img {
+    width: 72px;
+    height: 58px;
+  }
+}
